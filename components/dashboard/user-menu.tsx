@@ -22,14 +22,7 @@ type UserMenuUser = {
 }
 
 function getInitials(name: string | null, email: string | null): string {
-  if (name) {
-    return name
-      .split(' ')
-      .map((n) => n[0])
-      .join('')
-      .toUpperCase()
-      .slice(0, 2)
-  }
+  if (name) return name.split(' ').map((n) => n[0]).join('').toUpperCase().slice(0, 2)
   return email?.[0]?.toUpperCase() ?? 'U'
 }
 
@@ -37,24 +30,24 @@ export function UserMenu({ user }: { user: UserMenuUser }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <button className="flex w-full items-center gap-3 rounded-md px-2 py-2 text-sm transition-colors hover:bg-sidebar-accent/50 outline-none">
+        <button className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm transition-colors hover:bg-sidebar-accent/50 outline-none">
           <Avatar size="sm">
             <AvatarImage src={user.image ?? undefined} alt={user.name ?? ''} />
             <AvatarFallback>
               {getInitials(user.name, user.email)}
             </AvatarFallback>
           </Avatar>
-          <div className="flex flex-1 flex-col items-start min-w-0">
-            <span className="truncate text-xs font-medium text-sidebar-foreground leading-tight">
+          <div className="flex flex-col items-start min-w-0 flex-1 overflow-hidden">
+            <span className="truncate w-full text-xs font-medium text-sidebar-foreground leading-tight">
               {user.name ?? 'User'}
             </span>
-            <span className="truncate text-[11px] text-sidebar-foreground/50 leading-tight">
+            <span className="truncate w-full text-[11px] text-sidebar-foreground/50 leading-tight">
               {user.email}
             </span>
           </div>
           <Badge
             variant={user.plan === 'PRO' ? 'default' : 'secondary'}
-            className="text-[10px] h-4 px-1.5 shrink-0"
+            className="text-[10px] h-4 px-1.5 shrink-0 ml-auto"
           >
             {user.plan}
           </Badge>

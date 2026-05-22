@@ -15,12 +15,12 @@ export default function RootLayout({
 }: {
   children: React.ReactNode
 }) {
-  return (
-    <html lang="en">
-      <body className={inter.className}>
-        {children}
-        <Toaster position="top-right" />
-      </body>
-    </html>
-  )
+return (
+  <html lang="en" suppressHydrationWarning>
+    <body className={inter.className}>
+      {children}
+      <Toaster position="top-right" />
+    </body>
+  </html>
+)
 }

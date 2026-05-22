@@ -16,6 +16,7 @@ import {
   Settings,
   CreditCard,
   LogOut,
+  History,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
@@ -29,6 +30,7 @@ const allNavItems = [
   { label: 'Summarizer', href: '/dashboard/summarize', icon: AlignLeft },
   { label: 'Code explainer', href: '/dashboard/code', icon: Code2 },
   { label: 'Email writer', href: '/dashboard/email', icon: Mail },
+  { label: 'History', href: '/dashboard/history', icon: History },
   { label: 'Settings', href: '/dashboard/settings', icon: Settings },
   { label: 'Upgrade', href: '/pricing', icon: CreditCard },
 ]

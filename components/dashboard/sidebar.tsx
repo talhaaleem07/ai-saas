@@ -11,6 +11,7 @@ import {
   Settings,
   Zap,
   CreditCard,
+  History,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Badge } from '@/components/ui/badge'
@@ -43,6 +44,11 @@ const navItems = [
     href: '/dashboard/email',
     icon: Mail,
   },
+  {
+    label: 'History',       
+    href: '/dashboard/history',
+    icon: History,
+  },
 ]
 
 const bottomNavItems = [
@@ -73,19 +79,20 @@ export function Sidebar({ user }: { user: SidebarUser }) {
 
   return (
     <aside className="hidden md:flex w-60 flex-col border-r bg-sidebar shrink-0">
-      {/* Logo */}
-      <div className="flex h-14 items-center gap-2 px-4 border-b">
-        <div className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
-          <Zap size={14} />
-        </div>
-        <span className="font-semibold text-sm text-sidebar-foreground">
-          {APP_NAME}
-        </span>
-        {user.plan === 'PRO' && (
-          <Badge className="ml-auto text-[10px] h-4 px-1.5">PRO</Badge>
-        )}
-      </div>
-
+{/* Logo */}
+<div className="flex h-14 items-center gap-2 px-4 border-b">
+  <Link href="/dashboard" className="flex items-center gap-2 flex-1 min-w-0">
+    <div className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground shrink-0">
+      <Zap size={14} />
+    </div>
+    <span className="font-semibold text-sm text-sidebar-foreground truncate">
+      {APP_NAME}
+    </span>
+  </Link>
+  {user.plan === 'PRO' && (
+    <Badge className="ml-auto text-[10px] h-4 px-1.5 shrink-0">PRO</Badge>
+  )}
+</div>
       {/* Main nav */}
       <nav className="flex-1 overflow-y-auto px-2 py-3 space-y-0.5">
         {navItems.map((item) => {
