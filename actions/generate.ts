@@ -58,7 +58,7 @@ export async function generate(formData: {
 
 try {
   const model = gemini.getGenerativeModel({
-    model: 'gemini-2.0-flash-lite',
+    model: 'gemini-2.5-flash',
   })
 
   const response = await model.generateContent(
@@ -71,7 +71,6 @@ try {
       return { error: 'The AI returned an empty response. Please try again.' }
     }
 } catch (err: unknown) {
-    console.error('[Gemini raw error]', JSON.stringify(err, Object.getOwnPropertyNames(err), 2))
   let status = 0
   let message = ''
 
