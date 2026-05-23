@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import {
   LayoutDashboard,
   FileText,
@@ -76,12 +76,13 @@ type SidebarUser = {
 
 export function Sidebar({ user }: { user: SidebarUser }) {
   const pathname = usePathname()
+  const router = useRouter()
 
   return (
     <aside className="hidden md:flex w-60 flex-col border-r bg-sidebar shrink-0">
 {/* Logo */}
 <div className="flex h-14 items-center gap-2 px-4 border-b">
-  <Link href="/dashboard" className="flex items-center gap-2 flex-1 min-w-0">
+<Link href="/dashboard" className="flex items-center gap-2 flex-1 min-w-0" onClick={() => router.refresh()}>
     <div className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground shrink-0">
       <Zap size={14} />
     </div>

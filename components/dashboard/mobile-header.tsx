@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { signOut } from 'next-auth/react'
 import {
   Menu,
@@ -50,16 +50,21 @@ function getInitials(name: string | null, email: string | null) {
 export function MobileHeader({ user }: { user: MobileHeaderUser }) {
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
+  const router = useRouter()
 
   return (
     <>
       <header className="flex md:hidden h-14 items-center justify-between border-b bg-sidebar px-4 shrink-0">
-        <div className="flex items-center gap-2">
+        <Link
+          href="/dashboard"
+          onClick={() => { setOpen(false); router.refresh() }}
+          className="flex items-center gap-2"
+        >
           <div className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
             <Zap size={14} />
           </div>
           <span className="font-semibold text-sm">{APP_NAME}</span>
-        </div>
+        </Link>
         <div className="flex items-center gap-2">
           <Avatar>
             <AvatarImage src={user.image ?? undefined} />
@@ -78,7 +83,19 @@ export function MobileHeader({ user }: { user: MobileHeaderUser }) {
 
       {/* Mobile drawer */}
       {open && (
-        <div className="md:hidden fixed inset-0 z-50 flex flex-col bg-sidebar pt-14">
+        <div className="md:hidden fixed inset-0 z-50 flex flex-col bg-sidebar">
+          {/* Add this close button row at the top of the drawer */}
+          <div className="flex items-center justify-between px-4 py-2 border-b">
+            <span className="text-sm font-medium text-sidebar-foreground">Menu</span>
+            <button
+              onClick={() => setOpen(false)}
+              className="flex size-8 items-center justify-center rounded-md hover:bg-sidebar-accent/50 transition-colors"
+              aria-label="Close menu"
+            >
+              <X size={18} className="text-sidebar-foreground" />
+            </button>
+          </div>
+
           <nav className="flex-1 overflow-y-auto px-3 py-3 space-y-0.5">
             {allNavItems.map((item) => {
               const isActive =
