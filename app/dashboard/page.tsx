@@ -32,6 +32,7 @@ export default async function DashboardPage() {
         id: true,
         type: true,
         prompt: true,
+        result: true,
         createdAt: true,
       },
     }),
