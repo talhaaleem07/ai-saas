@@ -4,21 +4,21 @@ import { Badge } from '@/components/ui/badge'
 import { FREE_GENERATION_LIMIT } from '@/lib/constants'
 
 type StatsCardsProps = {
-  totalGenerations: number
+  todayCount: number
   isPro: boolean
   remaining: number | null
   memberSince: Date
 }
 
 export function StatsCards({
-  totalGenerations,
+  todayCount,
   isPro,
   remaining,
   memberSince,
 }: StatsCardsProps) {
   const usagePercent = isPro
-    ? 100
-    : Math.min(100, (totalGenerations / FREE_GENERATION_LIMIT) * 100)
+    ? 0
+    : Math.min(100, (todayCount / FREE_GENERATION_LIMIT) * 100)
 
   const formattedDate = memberSince.toLocaleDateString('en-US', {
     month: 'short',
@@ -27,12 +27,12 @@ export function StatsCards({
 
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {/* Total generations */}
+      {/* Today's usage */}
       <Card>
         <CardHeader className="pb-2">
           <div className="flex items-center justify-between">
             <CardTitle className="text-sm font-medium text-muted-foreground">
-              Total generations
+              Today&apos;s generations
             </CardTitle>
             <div className="flex size-8 items-center justify-center rounded-md bg-primary/10">
               <Sparkles size={14} className="text-primary" />
@@ -40,9 +40,9 @@ export function StatsCards({
           </div>
         </CardHeader>
         <CardContent>
-          <p className="text-2xl font-semibold">{totalGenerations}</p>
+          <p className="text-2xl font-semibold">{todayCount}</p>
           <p className="text-xs text-muted-foreground mt-1">
-            AI content created
+            {isPro ? 'Unlimited plan' : `of ${FREE_GENERATION_LIMIT} today`}
           </p>
         </CardContent>
       </Card>
@@ -67,17 +67,17 @@ export function StatsCards({
             </Badge>
           </div>
           <p className="text-xs text-muted-foreground mt-1">
-            {isPro ? 'Unlimited generations' : 'Up to 5 generations'}
+            {isPro ? 'Unlimited generations' : `${FREE_GENERATION_LIMIT} per day`}
           </p>
         </CardContent>
       </Card>
 
-      {/* Usage / remaining */}
+      {/* Daily limit / usage */}
       <Card>
         <CardHeader className="pb-2">
           <div className="flex items-center justify-between">
             <CardTitle className="text-sm font-medium text-muted-foreground">
-              {isPro ? 'Usage this month' : 'Remaining'}
+              {isPro ? 'Daily usage' : 'Remaining today'}
             </CardTitle>
             <div className="flex size-8 items-center justify-center rounded-md bg-primary/10">
               <Clock size={14} className="text-primary" />
@@ -86,18 +86,20 @@ export function StatsCards({
         </CardHeader>
         <CardContent>
           <p className="text-2xl font-semibold">
-            {isPro ? totalGenerations : remaining}
+            {isPro ? '∞' : remaining}
           </p>
-          <div className="mt-2 h-1.5 rounded-full bg-muted overflow-hidden">
-            <div
-              className="h-full rounded-full bg-primary transition-all"
-              style={{ width: `${usagePercent}%` }}
-            />
-          </div>
+          {!isPro && (
+            <div className="mt-2 h-1.5 rounded-full bg-muted overflow-hidden">
+              <div
+                className="h-full rounded-full bg-primary transition-all"
+                style={{ width: `${usagePercent}%` }}
+              />
+            </div>
+          )}
           <p className="text-xs text-muted-foreground mt-1">
             {isPro
-              ? 'Unlimited plan'
-              : `${totalGenerations} / ${FREE_GENERATION_LIMIT} used`}
+              ? `Used ${todayCount} today`
+              : `${todayCount} / ${FREE_GENERATION_LIMIT} used · resets at midnight PKT`}
           </p>
         </CardContent>
       </Card>
@@ -117,7 +119,7 @@ export function StatsCards({
         <CardContent>
           <p className="text-2xl font-semibold">{formattedDate}</p>
           <p className="text-xs text-muted-foreground mt-1">
-            Account created
+            Resets daily at 12:00 AM PKT
           </p>
         </CardContent>
       </Card>

@@ -4,28 +4,30 @@ import { prisma } from '@/lib/prisma'
 import { StatsCards } from '@/components/dashboard/stats-cards'
 import { RecentGenerations } from '@/components/dashboard/recent-generations'
 import { QuickActions } from '@/components/dashboard/quick-actions'
-import { FREE_GENERATION_LIMIT } from '@/lib/constants'
+import { FREE_GENERATION_LIMIT, getPKTDayStart, needsDailyReset } from '@/lib/constants'
 
 export default async function DashboardPage() {
   const session = await auth()
+  if (!session?.user) redirect('/login')
 
-  if (!session?.user) {
-    redirect('/login')
-  }
+  const todayStart = getPKTDayStart()
 
-  const [user, recentGenerations] = await Promise.all([
+  const [user, todayGenerations] = await Promise.all([
     prisma.user.findUnique({
       where: { id: session.user.id },
       select: {
         plan: true,
         createdAt: true,
-        _count: { select: { generations: true } },
+        dailyGenerations: true,
+        dailyResetAt: true,
       },
     }),
     prisma.generation.findMany({
-      where: { userId: session.user.id },
+      where: {
+        userId: session.user.id,
+        createdAt: { gte: todayStart },
+      },
       orderBy: { createdAt: 'desc' },
-      take: 5,
       select: {
         id: true,
         type: true,
@@ -37,11 +39,10 @@ export default async function DashboardPage() {
 
   if (!user) redirect('/login')
 
-  const totalGenerations = user._count.generations
   const isPro = user.plan === 'PRO'
-  const remaining = isPro
-    ? null
-    : Math.max(0, FREE_GENERATION_LIMIT - totalGenerations)
+  // If counter needs reset, show 0; otherwise show stored counter
+  const todayCount = needsDailyReset(user.dailyResetAt) ? 0 : user.dailyGenerations
+  const remaining = isPro ? null : Math.max(0, FREE_GENERATION_LIMIT - todayCount)
 
   return (
     <div className="space-y-6">
@@ -53,7 +54,7 @@ export default async function DashboardPage() {
       </div>
 
       <StatsCards
-        totalGenerations={totalGenerations}
+        todayCount={todayCount}
         isPro={isPro}
         remaining={remaining}
         memberSince={user.createdAt}
@@ -61,7 +62,7 @@ export default async function DashboardPage() {
 
       <QuickActions />
 
-      <RecentGenerations generations={recentGenerations} />
+      <RecentGenerations generations={todayGenerations} />
     </div>
   )
 }

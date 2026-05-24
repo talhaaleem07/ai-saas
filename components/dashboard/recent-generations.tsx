@@ -1,5 +1,6 @@
+import * as React from 'react' // Added this to fix the UMD global error
 import { FileText, AlignLeft, Code2, Mail, Sparkles } from 'lucide-react'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 
 type Generation = {
@@ -9,6 +10,7 @@ type Generation = {
   createdAt: Date
 }
 
+// Fixed: Kept the Record type definition properly closed within < >
 const typeConfig: Record<
   string,
   { label: string; icon: React.ElementType; variant: 'default' | 'secondary' | 'outline' }
@@ -37,14 +39,14 @@ export function RecentGenerations({
 }) {
   return (
     <div>
-      <h2 className="text-base font-semibold mb-3">Recent generations</h2>
+      <h2 className="text-base font-semibold mb-3">Today&apos;s generations</h2>
       <Card>
         {generations.length === 0 ? (
           <CardContent className="flex flex-col items-center justify-center py-12 text-center">
             <div className="flex size-12 items-center justify-center rounded-full bg-muted mb-3">
               <Sparkles size={20} className="text-muted-foreground" />
             </div>
-            <p className="text-sm font-medium">No generations yet</p>
+            <p className="text-sm font-medium">No generations today</p>
             <p className="text-xs text-muted-foreground mt-1">
               Use one of the AI tools above to get started
             </p>
@@ -52,14 +54,13 @@ export function RecentGenerations({
         ) : (
           <CardContent className="p-0">
             <ul className="divide-y">
-              {generations.map((gen, i) => {
+              {generations.map((gen) => {
                 const config = typeConfig[gen.type] ?? {
                   label: gen.type,
                   icon: Sparkles,
                   variant: 'outline' as const,
                 }
                 const Icon = config.icon
-
                 return (
                   <li
                     key={gen.id}

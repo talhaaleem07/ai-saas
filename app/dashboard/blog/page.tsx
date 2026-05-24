@@ -2,7 +2,7 @@ import { auth } from '@/lib/auth'
 import { redirect } from 'next/navigation'
 import { prisma } from '@/lib/prisma'
 import { ToolPage } from '@/components/dashboard/tool-page'
-import { FREE_GENERATION_LIMIT } from '@/lib/constants'
+import { FREE_GENERATION_LIMIT, needsDailyReset } from '@/lib/constants'
 
 export default async function BlogPage() {
   const session = await auth()
@@ -10,13 +10,14 @@ export default async function BlogPage() {
 
   const user = await prisma.user.findUnique({
     where: { id: session.user.id },
-    select: { plan: true, _count: { select: { generations: true } } },
+    select: { plan: true, dailyGenerations: true, dailyResetAt: true },
   })
 
   if (!user) redirect('/login')
 
   const isPro = user.plan === 'PRO'
-  const remaining = isPro ? null : Math.max(0, FREE_GENERATION_LIMIT - user._count.generations)
+  const todayCount = needsDailyReset(user.dailyResetAt) ? 0 : user.dailyGenerations
+  const remaining = isPro ? null : Math.max(0, FREE_GENERATION_LIMIT - todayCount)
 
   return (
     <ToolPage

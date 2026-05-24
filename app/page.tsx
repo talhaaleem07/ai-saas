@@ -40,7 +40,7 @@ export default function HomePage() {
           Generate AI content <span className="text-primary">in seconds</span>
         </h1>
         <p className="text-muted-foreground text-lg mb-8 max-w-xl mx-auto">
-          {APP_DESCRIPTION}. Start free with {FREE_GENERATION_LIMIT} generations, upgrade for unlimited access.
+          {APP_DESCRIPTION}. Start free with {FREE_GENERATION_LIMIT} generations per day, upgrade for unlimited access.
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
           <Link href="/register" className="h-10 px-6 inline-flex items-center rounded-lg bg-primary text-primary-foreground font-medium hover:bg-primary/90 transition-colors">
