@@ -34,7 +34,6 @@ export default async function DashboardLayout({
 
   return (
     <div className="dashboard-shell flex h-screen max-h-screen overflow-hidden bg-background">
-      <style>{`html, body { overflow: hidden; height: 100%; }`}</style>
       <Sidebar user={user} />
       <div className="flex flex-1 flex-col overflow-hidden">
         <MobileHeader user={user} />
