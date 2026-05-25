@@ -9,7 +9,6 @@ html:has(.dashboard-shell),
 body:has(.dashboard-shell) {
   overflow: hidden;
   height: 100%;
-  overscroll-behavior: none;
 }
 
 @theme inline {
