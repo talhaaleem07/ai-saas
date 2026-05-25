@@ -37,7 +37,7 @@ export default async function DashboardLayout({
       <Sidebar user={user} />
       <div className="flex flex-1 flex-col overflow-hidden">
         <MobileHeader user={user} />
-        <main className="flex-1 overflow-y-auto overflow-x-hidden p-4 md:p-6 lg:p-8">
+        <main className="flex-1 overflow-y-auto overflow-x-hidden overscroll-y-contain p-4 md:p-6 lg:p-8">
           {children}
         </main>
       </div>
