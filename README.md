@@ -1,36 +1,93 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI SaaS
 
-## Getting Started
+A Next.js 16 AI SaaS starter app with authentication, Stripe billing, Prisma/PostgreSQL, and Google Gemini/OpenAI generation features.
 
-First, run the development server:
+## Key features
+
+- Landing page with user onboarding flows
+- Email writer, blog generator, code explainer, text summarizer AI tools
+- Auth via `next-auth` with Prisma adapter
+- User dashboard with history, settings, and usage monitoring
+- Stripe subscription and webhook support
+- Cloudinary avatar uploads and remote image handling
+- Tailwind CSS + shadcn UI component architecture
+
+## Tech stack
+
+- Next.js 16 (App Router)
+- React 19
+- TypeScript
+- Tailwind CSS 4
+- Prisma + PostgreSQL
+- `next-auth`
+- Stripe
+- Google Gemini + OpenAI
+
+## Local setup
+
+1. Install dependencies
+
+```bash
+npm install
+```
+
+2. Create a `.env` file from your environment template
+
+```bash
+copy .env.example .env
+```
+
+3. Update `.env` with your credentials
+
+4. Generate Prisma client
+
+```bash
+npx prisma generate
+```
+
+5. Run the dev server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The app expects common values such as:
 
-## Learn More
+- `DATABASE_URL`
+- `NEXTAUTH_SECRET`
+- `GOOGLE_API_KEY` / Gemini credentials
+- `OPENAI_API_KEY`
+- `STRIPE_SECRET_KEY`
+- `STRIPE_WEBHOOK_SECRET`
+- `CLOUDINARY_URL`
 
-To learn more about Next.js, take a look at the following resources:
+Adjust these to your own service keys.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `npm run dev` — start development server
+- `npm run build` — generate Prisma client and build Next.js app
+- `npm run start` — start production server
+- `npm run lint` — run ESLint
 
-## Deploy on Vercel
+## Project structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `app/` — page routes and API route handlers
+- `components/` — reusable UI and dashboard components
+- `lib/` — shared utilities, auth, prompts, Stripe helpers
+- `prisma/` — schema and migrations
+- `public/` — static assets
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Notes
+
+- This project is configured for Next.js 16 with the App Router and server components.
+- It uses Prisma `7.x` and `@prisma/client` with PostgreSQL.
+- Remote images are allowed from `res.cloudinary.com` and `lh3.googleusercontent.com`.
+
+---
+
+> If you want, I can also add a more detailed setup guide for database migrations, Stripe testing, or AI credential configuration.
