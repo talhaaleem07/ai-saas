@@ -33,15 +33,10 @@ export default async function DashboardLayout({
   }
 
   return (
-    <div className="flex h-screen overflow-hidden bg-background">
-      {/* Desktop sidebar */}
+    <div className="dashboard-shell flex h-screen max-h-screen overflow-hidden bg-background">
       <Sidebar user={user} />
-
-      {/* Main content area */}
       <div className="flex flex-1 flex-col overflow-hidden">
-        {/* Mobile top bar */}
         <MobileHeader user={user} />
-
         <main className="flex-1 overflow-y-auto overflow-x-hidden p-4 md:p-6 lg:p-8">
           {children}
         </main>

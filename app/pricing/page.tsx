@@ -26,6 +26,8 @@ const proFeatures = [
   'Early access to new tools',
 ]
 
+export const dynamic = 'force-dynamic'
+
 export default async function PricingPage() {
   const session = await auth()
 
@@ -42,7 +44,7 @@ export default async function PricingPage() {
   const isPro = userPlan === 'PRO'
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="h-screen overflow-y-auto bg-background">
       <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <div className="flex justify-center mb-4">

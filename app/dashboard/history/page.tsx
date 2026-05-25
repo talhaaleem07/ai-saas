@@ -20,5 +20,9 @@ export default async function HistoryPage() {
     },
   })
 
-  return <HistoryClient initialGenerations={generations} />
+  return (
+    <div className="h-full w-full">
+      <HistoryClient initialGenerations={generations} />
+    </div>
+  )
 }
