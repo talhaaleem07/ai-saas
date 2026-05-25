@@ -11,7 +11,7 @@ const tools = [
 
 export default function HomePage() {
   return (
-    <div className="h-screen overflow-y-auto bg-background">
+    <div className="min-h-screen overflow-auto bg-background">
       <nav className="border-b">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 flex h-14 items-center justify-between">
           <div className="flex items-center gap-2">
