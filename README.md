@@ -87,7 +87,3 @@ Adjust these to your own service keys.
 - This project is configured for Next.js 16 with the App Router and server components.
 - It uses Prisma `7.x` and `@prisma/client` with PostgreSQL.
 - Remote images are allowed from `res.cloudinary.com` and `lh3.googleusercontent.com`.
-
----
-
-> If you want, I can also add a more detailed setup guide for database migrations, Stripe testing, or AI credential configuration.
